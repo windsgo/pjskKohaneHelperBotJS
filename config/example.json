@@ -1,0 +1,8 @@
+{
+  "listenPort": 8765,
+  "botToken": "",
+  "logLevel": "info",
+  "defaultOwners": [],
+  "defaultHeartbeatGroup": 0,
+  "defaultHeartbeatMinutes": 5
+}

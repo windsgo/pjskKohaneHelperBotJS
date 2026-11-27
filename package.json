@@ -1,0 +1,28 @@
+{
+  "name": "mysekai-node-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "tsx src/server/main.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "decode": "tsx src/core/decode/cli.ts",
+    "report": "tsx src/core/report/cli.ts",
+    "import:legacy": "tsx src/db/import-legacy.ts"
+  },
+  "dependencies": {
+    "@types/ws": "^8.18.2",
+    "msgpackr": "^1.11.5",
+    "sharp": "^0.34.5",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1220">
+  <title>MySekai · 控制台</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">M</div><div><strong>MySekai</strong><span>Bot Console</span></div></div>
+      <div class="nav-label">工作区</div>
+      <nav id="nav" aria-label="主导航">
+        <a href="#/overview" data-page="overview"><span class="nav-icon">◈</span>运行概览</a>
+        <a href="#/users" data-page="users"><span class="nav-icon">◉</span>用户数据</a>
+        <a href="#/people" data-page="people"><span class="nav-icon">◷</span>人员日志</a>
+        <a href="#/groups" data-page="groups"><span class="nav-icon">▦</span>群聊设置</a>
+        <a href="#/jobs" data-page="jobs"><span class="nav-icon">▤</span>解析任务</a>
+        <a href="#/settings" data-page="settings"><span class="nav-icon">⚙</span>全局设置</a>
+        <a href="#/logs" data-page="logs"><span class="nav-icon">≡</span>运行日志</a>
+        <a href="#/debug" data-page="debug"><span class="nav-icon">⌘</span>OneBot 调试</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot" id="sidebar-dot"></span><span id="sidebar-status">检查连接中</span></div>
+    </aside>
+    <div class="workspace">
+      <div class="topbar"><span>本地控制台 <span class="topbar-divider">/</span> <span id="crumb">概览</span></span><div><span class="topbar-time" id="clock"></span><span class="connection" id="connection">检查中</span></div></div>
+      <main><div class="page-head"><div><div class="eyebrow">MYSEKAI / MANAGEMENT</div><h1 id="title">运行概览</h1><p id="subtitle">查看服务与连接状态</p></div><div id="page-actions"></div></div><div id="content"></div></main>
+    </div>
+  </div>
+  <script type="module" src="/web/app.js"></script>
+</body>
+</html>
