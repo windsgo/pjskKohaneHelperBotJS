@@ -1,6 +1,8 @@
 import type { OneBotBridge } from './onebot/bridge.js';
 import type { StateStore } from '../db/store.js';
 import type { Logger } from '../observability/logger.js';
+import { BOT_VERSION, botUptimeSeconds } from './runtime.js';
+import { duration } from './status.js';
 
 export class ReminderService {
   private timer?: NodeJS.Timeout;
@@ -51,7 +53,8 @@ export class ReminderService {
     try {
       const status = await this.bridge.call<Record<string, unknown>>('get_status');
       const flag = (value: unknown) => value === true ? '是' : value === false ? '否' : '未知';
-      await this.bridge.call('send_group_msg', { group_id: groupId, message: `OneBot 在线报告｜在线：${flag(status.online)}｜运行正常：${flag(status.good)}` });
+      const protocolUptime = typeof status.uptime === 'number' && Number.isFinite(status.uptime) && status.uptime >= 0 ? `｜协议端运行：${duration(status.uptime)}` : '';
+      await this.bridge.call('send_group_msg', { group_id: groupId, message: `OneBot 在线报告\nkhn_bot v${BOT_VERSION}｜Bot 运行：${duration(botUptimeSeconds())}｜连续连接：${duration(this.bridge.connectedSeconds)}${protocolUptime}\n在线：${flag(status.online)}｜运行正常：${flag(status.good)}` });
       this.logger.info('heartbeat', 'sent', '定时在线报告已发送', { groupId, groupName: this.store.groupName(groupId) });
     } catch (error) { this.logger.warn('heartbeat', 'failed', error instanceof Error ? error.message : String(error), { groupId, groupName: this.store.groupName(groupId) }); }
   }

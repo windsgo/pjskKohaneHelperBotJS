@@ -61,10 +61,10 @@ test('commands persist per-user timers and owner-only global settings', async ()
     assert(store.globalEnabled('group_decode'));
     assert.match(await send(123, '烤森解析回复模式 私聊'), /私聊/);
     assert.equal(store.groupSettings(456).reply, 'private');
-    assert.match(await send(123, '状态'), /版本：test[\s\S]*平台：[\s\S]*连续连接：[\s\S]*在线：是/);
+    assert.match(await send(123, '状态'), /khn_bot v1\.0\.0[\s\S]*Bot 运行时间：[\s\S]*版本：test[\s\S]*平台：[\s\S]*连续连接：[\s\S]*在线：是/);
     const reminders = new ReminderService(bridge, store, logger);
     await reminders.heartbeat();
-    assert(sent.some(message => message.includes('OneBot 在线报告')));
+    assert(sent.some(message => /OneBot 在线报告[\s\S]*khn_bot v1\.0\.0[\s\S]*Bot 运行：[\s\S]*连续连接：/.test(message)));
     store.saveConverter(321, 0.01, 456);
     await reminders.tick();
     assert(sent.some(message => message.includes('转换器提醒')));

@@ -27,6 +27,8 @@ The overview shows the sender name, QQ number, and uploaded filename for Bot job
 
 ## Local browser preview
 
+The project version starts at `v1.0.0`. `/状态` and periodic online reports show the `khn_bot` version from `package.json`, plus Bot runtime duration. To increment only the patch number (for example, `1.0.0` → `1.0.1`), run `npm run version:patch`. This updates both `package.json` and `package-lock.json`; review and commit those files when releasing. The command does not create a Git tag or push to GitHub. Restart the Bot after a version change so replies use the new version.
+
 ```bat
 npm run start
 ```
